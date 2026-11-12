@@ -13,6 +13,7 @@ public class VerwaltungPanel extends JPanel {
     private JButton speicheBtn;
     private int bearbeiteteFrage = -1;
     private boolean bildfrageBearbeiten = false;
+    private JTextField bildPfadEingabe;
     public VerwaltungPanel() {
         this.setLayout(new BorderLayout(5, 5));
     }
@@ -22,6 +23,7 @@ public class VerwaltungPanel extends JPanel {
     public int getBearbeiteteFrage() {return bearbeiteteFrage;}
     public void setBearbeiteteFrage(int nummer) {this.bearbeiteteFrage = nummer;}
     public boolean isBildfrageBearbeiten() {return bildfrageBearbeiten;}
+    public JTextField getBildPfadEingabe(){return bildPfadEingabe;}
     // Erstellung der Verwaltung
     public void verwaltung(String[] fragen, String[] antworten, String[] bildfragen, String[] bildantworten, ActionListener controller) {
         this.removeAll();
@@ -38,6 +40,8 @@ public class VerwaltungPanel extends JPanel {
             JTextArea frageLabel = new JTextArea("Frage: " + fragen[i] + "\nAntwort: " + antworten[i]);
             frageLabel.setEditable(false);
             frageLabel.setBackground(Color.WHITE);
+            frageLabel.setLineWrap(true);
+            frageLabel.setWrapStyleWord(true);
             frageLabel.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 14));
             JButton bearbeitenBtn = new JButton("Bearbeiten");
             buttonsGestalten(bearbeitenBtn);
@@ -94,13 +98,18 @@ public class VerwaltungPanel extends JPanel {
         this.add(scrollPane, BorderLayout.CENTER);
         // Eingabebereich
         JPanel eingabePanel = new JPanel(new BorderLayout(5, 5));
-        JPanel felder = new JPanel(new GridLayout(2, 2, 5, 5));
+        JPanel felder = new JPanel(new GridLayout(3, 2, 5, 5));
         frageEingabe = new JTextArea(3, 30);
+        frageEingabe.setLineWrap(true);
+        frageEingabe.setWrapStyleWord(true);
+        bildPfadEingabe = new JTextField();
         antwortEingabe = new JTextField();
         felder.add(new JLabel("Frage:"));
         felder.add(new JScrollPane(frageEingabe));
         felder.add(new JLabel("Antwort:"));
         felder.add(antwortEingabe);
+        felder.add(new JLabel("Bildpfad:"));
+        felder.add(bildPfadEingabe);
         eingabePanel.add(felder, BorderLayout.CENTER);
         // Buttons unten
         speicheBtn = new JButton("Speichern");
@@ -124,5 +133,14 @@ public class VerwaltungPanel extends JPanel {
         btn.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 14));
         btn.setFocusPainted(false);
         btn.setPreferredSize(new Dimension(150, 35));
+    }
+    public void eingabeZuruecksetzen(){
+        this.frageEingabe.setText("");
+        this.antwortEingabe.setText("");
+        this.bildPfadEingabe.setText("");
+        this.bearbeiteteFrage = -1;
+        this.bildfrageBearbeiten = false;
+        this.speicheBtn.setText("Speichern");
+        this.speicheBtn.setActionCommand("Neue Frage speichern");
     }
 }
