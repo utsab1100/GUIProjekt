@@ -47,12 +47,15 @@ public class CyberMysteryControl implements ActionListener {
                 JOptionPane.showMessageDialog(quizView, "Bitte gib eine Antwort ein!", "Leere Eingabe", JOptionPane.WARNING_MESSAGE);
                 return;
             }
+            // Speichert richtig oder falsch den Antwort
             boolean richtig;
+            //  Text oder Bildfragen
             if (!bildModus) {
                 richtig = quiz.antwortPruefen(eingabe);
             } else {
                 richtig = quiz.antwortPruefenBild(eingabe);
             }
+            // Farbänderung + Punkte
             if (richtig) {
                 quiz.richtigeAntwort();
             } else {
@@ -62,28 +65,35 @@ public class CyberMysteryControl implements ActionListener {
             quizView.farbeAenderung(richtig);
             // Zuerst alle Textfragen durchgehen
             if (!bildModus) {
+                // Überprufen ob weitere Textfragen
                 if (quiz.getAktuelleFrageNummer() < quiz.getAnzahlFragen() - 1) {
+                    // Zur nächsten Textfrage
                     quiz.naechsteFrage();
                     quizView.setAktuelleFrage(quiz.getAktuelleFrage());
+                    // Aktuelle Frage + Gesamtzahl d Fragen anzeigen
                     quizView.setFrageZaehler(quiz.getAktuelleFrageNummer() + 1, quiz.getAnzahlFragen() + quiz.getAnzahlBildfragen());
                 } else {
+                    // Überprüfen ob Bildfragen gibt
                     if (quiz.getAnzahlBildfragen() > 0) {
+                        // Bildmodus wechseln
                         bildModus = true;
                         quiz.quizBildStarten();
                         quizView.zeigeBildfrage(quiz.getAktuelleBildfrage(), quiz.getBildaktuelleFrage());
                         quizView.setFrageZaehler(quiz.getAnzahlFragen() + 1, quiz.getAnzahlFragen() + quiz.getAnzahlBildfragen());
                     } else {
+                        // Quiz beendet wenn keine Bildfragen mehr
                         quizView.quizFertig();
                         quizView.statistikAnzeigen(quiz.getAnzahlRichtigeAntworten(), quiz.getFalscheAntworten(), quizView.getSekunden());
                     }
                 }
             } else {
-                // Bildfragen
+                // Bildfragen noch vorhanden oder nicht
                 if (quiz.getBildaktuelleFrage() < quiz.getAnzahlBildfragen() - 1) {
                     quiz.naechstesBild();
                     quizView.zeigeBildfrage(quiz.getAktuelleBildfrage(), quiz.getBildaktuelleFrage());
                     quizView.setFrageZaehler(quiz.getAnzahlFragen() + quiz.getBildaktuelleFrage() + 1, quiz.getAnzahlFragen() + quiz.getAnzahlBildfragen());
                 } else {
+                    // Quiz fertig absolut
                     quizView.quizFertig();
                     quizView.statistikAnzeigen(quiz.getAnzahlRichtigeAntworten(), quiz.getFalscheAntworten(), quizView.getSekunden());
                     System.out.println("Quiz beendet –> Statistik wird geöffnet.");
