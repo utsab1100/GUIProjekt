@@ -23,6 +23,8 @@ public class FrageVerwaltung {
      */
     private static String[] antwortListe;
 
+    private static String[] bildListe;
+
     /**
      * Standardpfad zur verwendeten Fragendatei.
      */
@@ -38,6 +40,8 @@ public class FrageVerwaltung {
      */
     private static String frageMarkierung = "<frage> ";
 
+    private static String bildMarkierung = "<bildURL>";
+
     /**
      * Liest alle Fragen und Antworten aus der angegebenen Datei ein und
      * aktualisiert die internen Listen.
@@ -47,18 +51,38 @@ public class FrageVerwaltung {
      */
     private static void refreshListen(String fileURL) throws IOException {
         String file = Files.readString(Path.of(fileURL));
-        String[] eintraege = file.replace(System.lineSeparator(), "").split(frageMarkierung);
+        if (file.isBlank()) {
+            frageListe = new String[0];
+            antwortListe = new String[0];
+            bildListe = new String[0];
+            return;
+        }
+        String[] eintraege = file.replaceAll("\\R", "").split(frageMarkierung, -1);
 
-        String[] frageAntwort;
+        String[] aufteilung;
         frageListe = new String[eintraege.length - 1];
         antwortListe = new String[eintraege.length - 1];
+        bildListe = new String[eintraege.length - 1];
+
         for (int i = 0; i < eintraege.length - 1; i++) {
-            frageAntwort = eintraege[i + 1].split(antwortMarkierung);
-            frageListe[i] = frageAntwort[0];
-            if (frageAntwort.length > 1) {
-                antwortListe[i] = frageAntwort[1];
+            aufteilung = eintraege[i + 1].split(antwortMarkierung, 2);
+
+            //antwortListe
+            if (aufteilung.length > 1) {
+                antwortListe[i] = aufteilung[1];
             } else {
                 antwortListe[i] = null;
+            }
+
+            //frageListe + bildListe
+            String[] bildAufteilung = aufteilung[0].split(bildMarkierung, 2);
+
+            frageListe[i] = bildAufteilung[0];
+
+            if (bildAufteilung.length > 1 && !bildAufteilung[1].isBlank()) {
+                bildListe[i] = bildAufteilung[1].trim();
+            } else {
+                bildListe[i] = null;
             }
         }
     }
@@ -109,6 +133,15 @@ public class FrageVerwaltung {
         return getAntwortListe(standardURL);
     }
 
+    public static String[] getBildListe(String fileURL) throws IOException {
+        refreshListen(fileURL);
+        return bildListe.clone();
+    }
+
+    public static String[] getBildListe() throws IOException {
+        return getBildListe(standardURL);
+    }
+
     /**
      * Fügt einen neuen Frage-Antwort-Eintrag an das Ende der angegebenen Datei
      * an.
@@ -118,9 +151,19 @@ public class FrageVerwaltung {
      * @param fileURL Pfad zur Zieldatei
      * @throws IOException Falls der Eintrag nicht gespeichert werden kann
      */
-    public static void addFrage(String frage, String antwort, String fileURL) throws IOException {
-        String formatierung = System.lineSeparator() + System.lineSeparator() + frageMarkierung +
-                frage + System.lineSeparator() + antwortMarkierung + antwort;
+    public static void addFrage(String frage, String antwort, String bildURL, String fileURL) throws IOException {
+        if (frage == null || frage.isBlank()) {
+            throw new IllegalArgumentException("Die Frage darf nicht leer sein.");
+        }
+
+        if (antwort == null || antwort.isBlank()) {
+            throw new IllegalArgumentException("Die Antwort darf nicht leer sein.");
+        }
+
+        String formatierung = System.lineSeparator() +
+                System.lineSeparator() + frageMarkierung + frage +
+                ((bildURL == null || bildURL.isBlank())? "":(System.lineSeparator() + bildMarkierung + bildURL)) +
+                System.lineSeparator() + antwortMarkierung + antwort;
         Files.writeString(Path.of(fileURL), formatierung, StandardOpenOption.APPEND);
     }
 
@@ -132,8 +175,12 @@ public class FrageVerwaltung {
      * @param antwort Die zugehörige Antwort
      * @throws IOException Falls der Eintrag nicht gespeichert werden kann
      */
+    public static void addFrage(String frage, String antwort, String bildURL) throws IOException {
+        addFrage(frage, antwort, bildURL, standardURL);
+    }
+
     public static void addFrage(String frage, String antwort) throws IOException {
-        addFrage(frage, antwort, standardURL);
+        addFrage(frage, antwort, "");
     }
 
     /**
@@ -148,14 +195,9 @@ public class FrageVerwaltung {
         refreshListen(fileURL);
         Path path = Path.of(fileURL);
         Files.writeString(path, "", StandardOpenOption.TRUNCATE_EXISTING);
-        if (index != 0) {
-            Files.writeString(path, System.lineSeparator() + System.lineSeparator() + frageMarkierung +
-                    frageListe[0] + System.lineSeparator() + antwortMarkierung + antwortListe[0], StandardOpenOption.APPEND);
-        }
-        for (int i = 1; i < frageListe.length; i++) {
+        for (int i = 0; i < frageListe.length; i++) {
             if (i != index) {
-                Files.writeString(path,  System.lineSeparator() + System.lineSeparator() + frageMarkierung +
-                        frageListe[i] + System.lineSeparator() + antwortMarkierung + antwortListe[i], StandardOpenOption.APPEND);
+                addFrage(frageListe[i], antwortListe[i], bildListe[i], fileURL);
             }
         }
         refreshListen(fileURL);
@@ -236,5 +278,13 @@ public class FrageVerwaltung {
      */
     public static void setFrageMarkierung(String frageMarkierung) {
         FrageVerwaltung.frageMarkierung = frageMarkierung;
+    }
+
+    public static String getBildMarkierung() {
+        return bildMarkierung;
+    }
+
+    public static void setBildMarkierung(String bildMarkierung) {
+        FrageVerwaltung.bildMarkierung = bildMarkierung;
     }
 }
