@@ -3,65 +3,65 @@ import java.io.*;
 import java.util.Scanner;
 
 public class Verwaltung {
-    private String[] fragen;
-    private String[] richtigeAntworten;
-    private String[] bildfragen;
-    private String[] richtigeBildfragen;
-    private int bildaktuelleFrage;
+    private Frage[] fragen;
+    private Frage[] bildfragen;
     public Verwaltung(){
-        this.fragen = new String[]{
-                "Wie nennt man den Angriff, durch gefälschte Emails das Passwort zu stehlen?", //1.Frage
-                "Wofür steht die Abkürzung MFA", //2.Frage
-                "Welche Sicherheitsmaßnahme blockiert unerlaubte Zugriffe auf ein Netzwerk?",//3.Frage
-                "Wie nennt man Schadsoftware, die Dateien verschlüsselt und Lösegeld fordert?",//4.Frage
-                "Wie nennt man die Manipulation von Menschen, um vertrauliche Informationen zu erhalten?",//5.Frage
-                "Was bedeutet DDoS",//6.Frage
-                "Wie nennt man eine Sicherheitskopie von wichtigen Daten?",//7. Frage
-                "Wie nennt man das Programm, das heimlich Informationen sammelt?", // 8. Frage
+        this.fragen = new Frage[]{
+                new Frage("Wie nennt man den Angriff, durch gefälschte Emails das Passwort zu stehlen?","Phishing",null),
+                new Frage("Wofür steht die Abkürzung MFA?","Multi-Faktor-Authentifizierung",null),
+                new Frage("Welche Sicherheitsmaßnahme blockiert unerlaubte Zugriffe auf ein Netzwerk?","Firewall",null),
+                new Frage("Wie nennt man Schadsoftware, die Dateien verschlüsselt und Lösegeld fordert?","Ransomware",null),
+                new Frage("Wie nennt man die Manipulation von Menschen, um vertrauliche Informationen zu erhalten?", "Social-Engineering", null),
+                new Frage("Was bedeutet DDoS?","Distributed-Denial-of-Service",null),
+                new Frage("Wie nennt man eine Sicherheitskopie von wichtigen Daten?", "Backup",null),
+                new Frage("Wie nennt man das Programm, das heimlich Informationen sammelt?", "Spyware", null)
         };
-        this.richtigeAntworten = new String[]{
-                "Phishing",//1. Antwort
-                "Multi-Faktor-Authentifizierung",//2. Antwort
-                "Firewall",//3. Antwort
-                "Ransomware",//4. Antwort
-                "Social-Engineering",//5. Antwort
-                "Distributed-Denial-of-Service",//6. Antwort
-                "Backup",//7. Antwort
-                "Spyware"//8. Antwort
+        this.bildfragen = new Frage[]{
+                new Frage("Was für eine Cyberattacke ist auf dem Bild zu sehen?", "Man-in-the-middle", "bilder/mitm.png"),
+                new Frage("Welche Cyberattacke ist auf dem Bild sichtbar?", "DDoS-Angriff", "bilder/ddos.png"),
+                new Frage("Was für eine Cyberattacke führt der Verdächtige auf?", "DNS poisoning", "bilder/dns.png")
         };
-        this.bildfragen = new String[]{
-                "Was für eine Cyberattacke ist auf dem Bild zu sehen?",//9.Frage
-                "Welche Cyberattacke ist auf dem Bild sichtbar?",//10.Frage
-                "Was für eine Cyberattacke führt der Verdächtige auf?"//11.Frage
-        };
-        this.richtigeBildfragen = new String[]{
-                "Man-in-the-middle",//9.Antwort
-                "DDoS-Angriff",//10.Antwort
-                "DNS poisoning"//11.Antwort
-        };
-    }
-    public String getAktuelleBildfrage(){
-        return bildfragen[bildaktuelleFrage];
-    }
-    public int getBildaktuelleFrage() {
-        return bildaktuelleFrage;
     }
     public int getAnzahlFragen(){
-        return fragen.length;
+        return this.fragen.length;
     }
-    public int getAnzahlBildfragen(){
-        return bildfragen.length;
+    public int getAnzahlBildFragen(){
+        return this.bildfragen.length;
     }
     public String[] getFragen() {
-        return fragen;
+        String[] textfragen = new String[this.fragen.length];
+        for(int i = 0; i < this.fragen.length; i++){
+            textfragen[i] = this.fragen[i].getFrage();
+        }
+        return textfragen;
     }
     public String[] getRichtigeAntworten() {
-        return richtigeAntworten;
+        String[] antworten = new String[this.fragen.length];
+        for(int i = 0; i < this.fragen.length; i++){
+            antworten[i] = this.fragen[i].getAntwort();
+        }
+        return antworten;
     }
     public String[] getBildfragen() {
-        return bildfragen;
+        String[] textfragen = new String[bildfragen.length];
+        for(int i = 0; i < this.bildfragen.length;i++){
+            textfragen[i] = this.bildfragen[i].getFrage();
+        }
+        return textfragen;
     }
-    public String[] getRichtigeBildfragen(){return this.richtigeBildfragen;}
+    public String[] getRichtigeBildfragenAntworten(){
+        String[] antworten = new String[bildfragen.length];
+        for(int i = 0; i < this.bildfragen.length;i++){
+            antworten[i] = this.bildfragen[i].getAntwort();
+        }
+        return antworten;
+    }
+    public String getBildPfad(int nummer){
+        if(nummer >= 0 && nummer < bildfragen.length){
+            return this.bildfragen[nummer].getBildPfad();
+        }
+        return null;
+    }
     public void datenSpeichern() {
         try {
             FileWriter write = new FileWriter("daten.txt");
@@ -69,15 +69,16 @@ public class Verwaltung {
             // Textfragen speichern
             ausgabe.println("[TEXTFRAGEN]");
             for (int i = 0; i < fragen.length; i++) {
-                ausgabe.println("FRAGE: " + fragen[i]);
-                ausgabe.println("ANTWORT: " + richtigeAntworten[i]);
+                ausgabe.println("FRAGE: " + fragen[i].getFrage());
+                ausgabe.println("ANTWORT: " + fragen[i].getAntwort());
                 ausgabe.println();
             }
             // Bildfragen speichern
             ausgabe.println("[BILDFRAGEN]");
             for (int i = 0; i < bildfragen.length; i++) {
-                ausgabe.println("FRAGE: " + bildfragen[i]);
-                ausgabe.println("ANTWORT: " + richtigeBildfragen[i]);
+                ausgabe.println("FRAGE: " + bildfragen[i].getFrage());
+                ausgabe.println("ANTWORT: " + bildfragen[i].getAntwort());
+                ausgabe.println("BILD:" + bildfragen[i].getBildPfad());
                 ausgabe.println();
             }
             ausgabe.close();
@@ -87,66 +88,57 @@ public class Verwaltung {
         }
     }
     public void frageHinzufuegen(String frage, String antwort){
-        String[] neueFragen = new String[this.fragen.length + 1];
-        String[] neueAntworten = new String[this.richtigeAntworten.length + 1];
-        for (int i = 0; i < this.fragen.length; i++) {
+        Frage[] neueFragen = new Frage[this.fragen.length+1];
+        for (int i = 0; i < fragen.length; i++) {
             neueFragen[i] = this.fragen[i];
-            neueAntworten[i] = this.richtigeAntworten[i];
         }
-        neueFragen[this.fragen.length] = frage;
-        neueAntworten[this.richtigeAntworten.length] = antwort;
-        fragen = neueFragen;
-        richtigeAntworten = neueAntworten;
+        neueFragen[fragen.length] = new Frage(frage,antwort,null);
+        this.fragen = neueFragen;
     }
     public void frageBearbeiten(int nummer, String frage, String antwort){
-        this.fragen[nummer] = frage;
-        this.richtigeAntworten[nummer] = antwort;
+        if (nummer >= 0 && nummer < fragen.length) {
+            fragen[nummer].setFrage(frage);
+            fragen[nummer].setAntwort(antwort);
+        }
     }
-    public void bildfrageBearbeiten(int nummer, String frage, String antwort){
-        this.bildfragen[nummer] = frage;
-        this.richtigeBildfragen[nummer] = antwort;
+    public void bildfrageBearbeiten(int nummer, String frage, String antwort, String bildPfad){
+        if (nummer >= 0 && nummer < bildfragen.length) {
+            bildfragen[nummer].setFrage(frage);
+            bildfragen[nummer].setAntwort(antwort);
+            bildfragen[nummer].setBildPfad(bildPfad);
+        }
     }
     public void frageLoeschen(int nummer){
         if(nummer < 0 || nummer >= this.fragen.length){
             return;
         }
-        String neueFragen[] = new String[this.fragen.length-1];
-        String neueAntworten[] = new String[this.richtigeAntworten.length-1];
+        Frage neueFragen[] = new Frage[this.fragen.length-1];
         for(int i = 0; i < nummer; i++){
             neueFragen[i] = this.fragen[i];
-            neueAntworten[i] = this.richtigeAntworten[i];
         }
         for (int i = nummer; i < neueFragen.length; i++) {
             neueFragen[i] = this.fragen[i+1];
-            neueAntworten[i] = this.richtigeAntworten[i+1];
         }
         this.fragen = neueFragen;
-        this.richtigeAntworten = neueAntworten;
     }
     public void bildfrageloeschen(int nummer){
         if(nummer < 0 || nummer >= this.bildfragen.length){
             return;
         }
-        String neueBildFragen[] = new String[this.bildfragen.length-1];
-        String neueBildAntworten[] = new String[this.richtigeBildfragen.length -1];
+        Frage neueBildFragen[] = new Frage[this.bildfragen.length-1];
         for(int i = 0; i < nummer; i++){
             neueBildFragen[i] = this.bildfragen[i];
-            neueBildAntworten[i] = this.richtigeBildfragen[i];
         }
         for(int i = nummer; i < neueBildFragen.length; i++){
             neueBildFragen[i] = this.bildfragen[i+1];
-            neueBildAntworten[i] = this.richtigeBildfragen[i+1];
         }
         this.bildfragen = neueBildFragen;
-        this.richtigeBildfragen = neueBildAntworten;
     }
     public void datenLaden(){
         try{
             Scanner scanner = new Scanner(new File("daten.txt"));
-            this.fragen = new String[0];
-            this.richtigeAntworten = new String[0];
-            this.bildfragen = new String[0];
-            this.richtigeBildfragen = new String[0];
+            this.fragen = new Frage[0];
+            this.bildfragen = new Frage[0];
             boolean textFragen = false;
             boolean bildFragen = false;
             while(scanner.hasNextLine()){
@@ -167,8 +159,15 @@ public class Verwaltung {
                                 System.out.println("Textfrage geladen: " + frage);
                                 this.frageHinzufuegen(frage, antwort);
                             } else if (bildFragen) {
+                                String bildPfad = null;
                                 System.out.println("Bildfrage geladen: " + frage);
-                                this.bildfragenHinzufuegen(frage, antwort);
+                                if(scanner.hasNextLine()){
+                                    String bildZeile = scanner.nextLine();
+                                    if(bildZeile.startsWith("BILD: ")){
+                                        bildPfad = bildZeile.substring(6);
+                                    }
+                                }
+                                this.bildfragenHinzufuegen(frage, antwort, bildPfad);
                             }
                         }
                     }
@@ -187,16 +186,12 @@ public class Verwaltung {
             System.out.println("Es wurden keine Fragen geladen!");
         }
     }
-    public void bildfragenHinzufuegen(String frage, String antwort){
-        String[] neueFragen = new String[bildfragen.length+1];
-        String[] neueAntworten = new String[richtigeBildfragen.length+1];
+    public void bildfragenHinzufuegen(String frage, String antwort, String bildPfad){
+        Frage[] neueBildfragen = new Frage[bildfragen.length+1];
         for (int i = 0; i < bildfragen.length; i++) {
-            neueFragen[i] = this.bildfragen[i];
-            neueAntworten[i] = this.richtigeBildfragen[i];
+            neueBildfragen[i] = this.bildfragen[i];
         }
-        neueFragen[this.bildfragen.length] = frage;
-        neueAntworten[this.richtigeBildfragen.length] = antwort;
-        this.bildfragen = neueFragen;
-        this.richtigeBildfragen = neueAntworten;
+       neueBildfragen[bildfragen.length]=new Frage(frage,antwort,bildPfad);
+       this.bildfragen = neueBildfragen;
     }
 }
