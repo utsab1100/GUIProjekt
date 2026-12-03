@@ -51,7 +51,7 @@ public class FrageVerwaltung {
     /**
      * Kennzeichnung für Bild-URLs innerhalb der Datei.
      */
-    private static String bildMarkierung = "<bildURL>";
+    private static String bildMarkierung = "<bildURL> ";
 
     /**
      * Liest die Fragen, Antworten und Bild-URLs aus der angegebenen
@@ -73,30 +73,31 @@ public class FrageVerwaltung {
         }
         String[] eintraege = file.replaceAll("\\R", "").split(frageMarkierung, -1);
 
-        String[] aufteilung;
+        String[] bildAufteilung;
         frageListe = new String[eintraege.length - 1];
         antwortListe = new String[eintraege.length - 1];
         bildListe = new String[eintraege.length - 1];
 
         for (int i = 0; i < eintraege.length - 1; i++) {
-            aufteilung = eintraege[i + 1].split(antwortMarkierung, 2);
+            bildAufteilung = eintraege[i + 1].split(bildMarkierung, 2);
 
-            //antwortListe
-            if (aufteilung.length > 1) {
-                antwortListe[i] = aufteilung[1];
-            } else {
-                antwortListe[i] = null;
-            }
-
-            //frageListe + bildListe
-            String[] bildAufteilung = aufteilung[0].split(bildMarkierung, 2);
-
-            frageListe[i] = bildAufteilung[0];
-
-            if (bildAufteilung.length > 1 && !bildAufteilung[1].isBlank()) {
+            //bildListe
+            if (bildAufteilung.length > 1) {
                 bildListe[i] = bildAufteilung[1].trim();
             } else {
                 bildListe[i] = null;
+
+            }
+
+            //frageListe + antwortListe
+            String[] antwortAufteilung = bildAufteilung[0].split(antwortMarkierung, 2);
+
+            frageListe[i] = antwortAufteilung[0];
+
+            if (antwortAufteilung.length > 1 && !antwortAufteilung[1].isBlank()) {
+                antwortListe[i] = antwortAufteilung[1];
+            } else {
+                antwortListe[i] = null;
             }
         }
     }
@@ -198,8 +199,8 @@ public class FrageVerwaltung {
 
         String formatierung = System.lineSeparator() +
                 System.lineSeparator() + frageMarkierung + frage +
-                ((bildURL == null || bildURL.isBlank())? "":(System.lineSeparator() + bildMarkierung + bildURL)) +
-                System.lineSeparator() + antwortMarkierung + antwort;
+                System.lineSeparator() + antwortMarkierung + antwort +
+                ((bildURL == null || bildURL.isBlank())? "":(System.lineSeparator() + bildMarkierung + bildURL));
         Files.writeString(Path.of(fileURL), formatierung, StandardOpenOption.APPEND);
     }
 

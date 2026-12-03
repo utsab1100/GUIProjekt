@@ -10,7 +10,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class HauptmenueControl implements ActionListener {
-    private CyberMysteryControl cyberMysteryControl;
+    private final CyberMysteryControl cyberMysteryControl;
 
     public HauptmenueControl(CyberMysteryControl cyberMysteryControl) {
         this.cyberMysteryControl = cyberMysteryControl;
@@ -37,8 +37,8 @@ public class HauptmenueControl implements ActionListener {
             System.exit(0);
         } else if (ac.equals("Verwaltung")) {
             verwaltung.datenLaden();
-            view.verwaltungAnzeigen(verwaltung.getFragen(), verwaltung.getRichtigeAntworten(), verwaltung.getBildfragen(), verwaltung.getRichtigeBildfragen(), cyberMysteryControl.getVerwaltungControl());
-            quiz.setFragen(verwaltung.getFragen(), verwaltung.getRichtigeAntworten(), verwaltung.getBildfragen(), verwaltung.getRichtigeBildfragen());
+            view.verwaltungAnzeigen(verwaltung.getFragen(), verwaltung.getRichtigeAntworten(), verwaltung.getBildfragen(), verwaltung.getRichtigeBildfragenAntworten(), cyberMysteryControl.getVerwaltungControl());
+            quiz.setFragen(verwaltung.getFragen(), verwaltung.getRichtigeAntworten(), verwaltung.getBildfragen(), verwaltung.getRichtigeBildfragenAntworten());
         } else if (ac.equals("Mystery")) {
             System.out.println("Mystery Button wird gedrückt!");
             view.getMysteryPanel().fallErklaerung(cyberMysteryControl.getMysteryControl());

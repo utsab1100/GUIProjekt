@@ -10,7 +10,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class VerwaltungControl implements ActionListener {
-    private CyberMysteryControl cyberMysteryControl;
+    private final CyberMysteryControl cyberMysteryControl;
 
     public VerwaltungControl(CyberMysteryControl cyberMysteryControl) {
         this.cyberMysteryControl = cyberMysteryControl;
@@ -32,9 +32,9 @@ public class VerwaltungControl implements ActionListener {
                 boolean bildfrage = ac.equals("Bildfrage speichern") || view.getVerwaltungPanel().isBildfrageBearbeiten();
                 if (bildfrage) {
                     if (nummer == -1) {
-                        verwaltung.bildfragenHinzufuegen(frage, antwort);
+                        verwaltung.bildfragenHinzufuegen(frage, antwort, null);
                     } else {
-                        verwaltung.bildfrageBearbeiten(nummer, frage, antwort);
+                        verwaltung.bildfrageBearbeiten(nummer, frage, antwort, null);
                     }
                 } else if (nummer == -1) {
                     verwaltung.frageHinzufuegen(frage, antwort);
@@ -44,8 +44,8 @@ public class VerwaltungControl implements ActionListener {
                 view.getVerwaltungPanel().setBearbeiteteFrage(-1);
                 verwaltung.datenSpeichern();
                 verwaltung.datenLaden();
-                view.verwaltungAnzeigen(verwaltung.getFragen(), verwaltung.getRichtigeAntworten(), verwaltung.getBildfragen(), verwaltung.getRichtigeBildfragen(), this);
-                quiz.setFragen(verwaltung.getFragen(), verwaltung.getRichtigeAntworten(), verwaltung.getBildfragen(), verwaltung.getRichtigeBildfragen());
+                view.verwaltungAnzeigen(verwaltung.getFragen(), verwaltung.getRichtigeAntworten(), verwaltung.getBildfragen(), verwaltung.getRichtigeBildfragenAntworten(), this);
+                quiz.setFragen(verwaltung.getFragen(), verwaltung.getRichtigeAntworten(), verwaltung.getBildfragen(), verwaltung.getRichtigeBildfragenAntworten());
             }
         } else if (ac.startsWith("Frage löschen:")) {
             String nummerText = ac.substring(14);
@@ -55,8 +55,8 @@ public class VerwaltungControl implements ActionListener {
                 verwaltung.frageLoeschen(nummer);
                 verwaltung.datenSpeichern();
                 verwaltung.datenLaden();
-                view.verwaltungAnzeigen(verwaltung.getFragen(), verwaltung.getRichtigeAntworten(), verwaltung.getBildfragen(), verwaltung.getRichtigeBildfragen(), this);
-                quiz.setFragen(verwaltung.getFragen(), verwaltung.getRichtigeAntworten(), verwaltung.getBildfragen(), verwaltung.getRichtigeBildfragen());
+                view.verwaltungAnzeigen(verwaltung.getFragen(), verwaltung.getRichtigeAntworten(), verwaltung.getBildfragen(), verwaltung.getRichtigeBildfragenAntworten(), this);
+                quiz.setFragen(verwaltung.getFragen(), verwaltung.getRichtigeAntworten(), verwaltung.getBildfragen(), verwaltung.getRichtigeBildfragenAntworten());
             }
         } else if (ac.startsWith("Bildfrage löschen:")) {
             String nummerText = ac.substring(19);
@@ -65,8 +65,8 @@ public class VerwaltungControl implements ActionListener {
             if (auswahl == JOptionPane.YES_OPTION) {
                 verwaltung.datenSpeichern();
                 verwaltung.datenLaden();
-                view.verwaltungAnzeigen(verwaltung.getFragen(), verwaltung.getRichtigeAntworten(), verwaltung.getBildfragen(), verwaltung.getRichtigeBildfragen(), this);
-                quiz.setFragen(verwaltung.getFragen(), verwaltung.getRichtigeAntworten(), verwaltung.getBildfragen(), verwaltung.getRichtigeBildfragen());
+                view.verwaltungAnzeigen(verwaltung.getFragen(), verwaltung.getRichtigeAntworten(), verwaltung.getBildfragen(), verwaltung.getRichtigeBildfragenAntworten(), this);
+                quiz.setFragen(verwaltung.getFragen(), verwaltung.getRichtigeAntworten(), verwaltung.getBildfragen(), verwaltung.getRichtigeBildfragenAntworten());
             }
         }
     }
