@@ -8,7 +8,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class MysteryControl implements ActionListener {
-    private CyberMysteryControl cyberMysteryControl;
+    private final CyberMysteryControl cyberMysteryControl;
 
     public MysteryControl(CyberMysteryControl cyberMysteryControl) {
         this.cyberMysteryControl = cyberMysteryControl;

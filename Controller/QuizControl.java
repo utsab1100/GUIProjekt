@@ -9,7 +9,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class QuizControl implements ActionListener {
-    private CyberMysteryControl cyberMysteryControl;
+    private final CyberMysteryControl cyberMysteryControl;
 
     public QuizControl(CyberMysteryControl cyberMysteryControl) {
         this.cyberMysteryControl = cyberMysteryControl;
@@ -27,7 +27,7 @@ public class QuizControl implements ActionListener {
                 JOptionPane.showMessageDialog(quizView, "Bitte gib eine Antwort ein!", "Leere Eingabe", JOptionPane.WARNING_MESSAGE);
                 return;
             }
-            // Speichert richtig oder falsch den Antwort
+            // Speichert richtig oder falsch die Antwort
             boolean richtig;
             //  Text oder Bildfragen
             if (!cyberMysteryControl.isBildModus()) {

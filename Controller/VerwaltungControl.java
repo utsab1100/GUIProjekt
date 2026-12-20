@@ -1,16 +1,22 @@
 package GUIProjekt.Controller;
+
 import GUIProjekt.Model.Quiz;
 import GUIProjekt.Model.Verwaltung;
 import GUIProjekt.View.CyberMysteryPanel;
 import GUIProjekt.View.QuizPanel;
+
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+
 public class VerwaltungControl implements ActionListener {
     private CyberMysteryControl cyberMysteryControl;
+    private final CyberMysteryControl cyberMysteryControl;
+
     public VerwaltungControl(CyberMysteryControl cyberMysteryControl) {
         this.cyberMysteryControl = cyberMysteryControl;
     }
+
     @Override
     public void actionPerformed(ActionEvent e) {
         String ac = e.getActionCommand();
@@ -33,8 +39,10 @@ public class VerwaltungControl implements ActionListener {
                     }
                     if (nummer == -1) {
                         verwaltung.bildfragenHinzufuegen(frage, antwort, bildPfad);
+                        verwaltung.bildfragenHinzufuegen(frage, antwort, null);
                     } else {
                         verwaltung.bildfrageBearbeiten(nummer, frage, antwort, bildPfad);
+                        verwaltung.bildfrageBearbeiten(nummer, frage, antwort, null);
                     }
                 } else if (nummer == -1) {
                     verwaltung.frageHinzufuegen(frage, antwort);

@@ -10,7 +10,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class HauptmenueControl implements ActionListener {
-    private CyberMysteryControl cyberMysteryControl;
+    private final CyberMysteryControl cyberMysteryControl;
 
     public HauptmenueControl(CyberMysteryControl cyberMysteryControl) {
         this.cyberMysteryControl = cyberMysteryControl;

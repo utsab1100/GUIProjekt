@@ -1,17 +1,35 @@
-<frage> Das ist eine Frage
-<antwort> Nächste Zeile
+<frage> Wie nennt man den Angriff, durch gefälschte Emails das Passwort zu stehlen?
+<antwort> Phishing
 
-<frage> neue Frage
-<antwort> eine Antwort
+<frage> Wofür steht die Abkürzung MFA?
+<antwort> Multi-Faktor-Authentifizierung
 
-<frage> neue Frage
-<antwort> eine Antwort
+<frage> Welche Sicherheitsmaßnahme blockiert unerlaubte Zugriffe auf ein Netzwerk?
+<antwort> Firewall
 
-<frage> neue Frage
-<antwort> eine Antwort
+<frage> Wie nennt man Schadsoftware, die Dateien verschlüsselt und Lösegeld fordert?
+<antwort> Ransomware
 
-<frage> neue Frage
-<antwort> eine Antwort
+<frage> Wie nennt man die Manipulation von Menschen, um vertrauliche Informationen zu erhalten?
+<antwort> Social-Engineering
 
-<frage> neue Frage
-<antwort> eine Antwort
+<frage> Was bedeutet DDoS?
+<antwort> Distributed-Denial-of-Service
+
+<frage> Wie nennt man eine Sicherheitskopie von wichtigen Daten?
+<antwort> Backup
+
+<frage> Wie nennt man das Programm, das heimlich Informationen sammelt?
+<antwort> Spyware
+
+<frage> Was für eine Cyberattacke ist auf dem Bild zu sehen?
+<antwort> Man-in-the-middle
+<bildURL> bilder/mitm.png
+
+<frage> Welche Cyberattacke ist auf dem Bild sichtbar?
+<antwort> DDoS-Angriff
+<bildURL> bilder/ddos.png
+
+<frage> Was für eine Cyberattacke führt der Verdächtige auf?
+<antwort> DNS poisoning
+<bildURL> bilder/dns.png
