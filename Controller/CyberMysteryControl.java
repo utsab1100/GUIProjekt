@@ -90,7 +90,7 @@ public class CyberMysteryControl {
         view = new CyberMysteryPanel();
         frame = new CyberMysteryFrame(view);
         verwaltung.datenLaden();
-        quiz.setFragen(verwaltung.getFragen(), verwaltung.getRichtigeAntworten(), verwaltung.getBildfragen(), verwaltung.getRichtigeBildfragen());
+        quiz.setFragen(verwaltung.getFragen(), verwaltung.getRichtigeAntworten(), verwaltung.getBildfragen(), verwaltung.getRichtigeBildfragenAntworten());
 
         hauptmenueControl = new HauptmenueControl(this);
         quizControl = new QuizControl(this);

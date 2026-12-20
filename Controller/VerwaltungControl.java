@@ -1,21 +1,16 @@
 package GUIProjekt.Controller;
-
 import GUIProjekt.Model.Quiz;
 import GUIProjekt.Model.Verwaltung;
 import GUIProjekt.View.CyberMysteryPanel;
 import GUIProjekt.View.QuizPanel;
-
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-
 public class VerwaltungControl implements ActionListener {
     private CyberMysteryControl cyberMysteryControl;
-
     public VerwaltungControl(CyberMysteryControl cyberMysteryControl) {
         this.cyberMysteryControl = cyberMysteryControl;
     }
-
     @Override
     public void actionPerformed(ActionEvent e) {
         String ac = e.getActionCommand();
@@ -31,10 +26,15 @@ public class VerwaltungControl implements ActionListener {
                 int nummer = view.getVerwaltungPanel().getBearbeiteteFrage();
                 boolean bildfrage = ac.equals("Bildfrage speichern") || view.getVerwaltungPanel().isBildfrageBearbeiten();
                 if (bildfrage) {
+                    String bildPfad = view.getVerwaltungPanel().getBildPfadEingabe().getText().trim();
+                    if (bildPfad.isEmpty()) {
+                        JOptionPane.showMessageDialog(view, "Bitte gib einen Bildpfad ein!", "Fehlender Bildpfad", JOptionPane.WARNING_MESSAGE);
+                        return;
+                    }
                     if (nummer == -1) {
-                        verwaltung.bildfragenHinzufuegen(frage, antwort);
+                        verwaltung.bildfragenHinzufuegen(frage, antwort, bildPfad);
                     } else {
-                        verwaltung.bildfrageBearbeiten(nummer, frage, antwort);
+                        verwaltung.bildfrageBearbeiten(nummer, frage, antwort, bildPfad);
                     }
                 } else if (nummer == -1) {
                     verwaltung.frageHinzufuegen(frage, antwort);
@@ -44,8 +44,8 @@ public class VerwaltungControl implements ActionListener {
                 view.getVerwaltungPanel().setBearbeiteteFrage(-1);
                 verwaltung.datenSpeichern();
                 verwaltung.datenLaden();
-                view.verwaltungAnzeigen(verwaltung.getFragen(), verwaltung.getRichtigeAntworten(), verwaltung.getBildfragen(), verwaltung.getRichtigeBildfragen(), this);
-                quiz.setFragen(verwaltung.getFragen(), verwaltung.getRichtigeAntworten(), verwaltung.getBildfragen(), verwaltung.getRichtigeBildfragen());
+                view.verwaltungAnzeigen(verwaltung.getFragen(), verwaltung.getRichtigeAntworten(), verwaltung.getBildfragen(), verwaltung.getRichtigeBildfragenAntworten(), this);
+                quiz.setFragen(verwaltung.getFragen(), verwaltung.getRichtigeAntworten(), verwaltung.getBildfragen(), verwaltung.getRichtigeBildfragenAntworten());
             }
         } else if (ac.startsWith("Frage löschen:")) {
             String nummerText = ac.substring(14);
@@ -55,18 +55,19 @@ public class VerwaltungControl implements ActionListener {
                 verwaltung.frageLoeschen(nummer);
                 verwaltung.datenSpeichern();
                 verwaltung.datenLaden();
-                view.verwaltungAnzeigen(verwaltung.getFragen(), verwaltung.getRichtigeAntworten(), verwaltung.getBildfragen(), verwaltung.getRichtigeBildfragen(), this);
-                quiz.setFragen(verwaltung.getFragen(), verwaltung.getRichtigeAntworten(), verwaltung.getBildfragen(), verwaltung.getRichtigeBildfragen());
+                view.verwaltungAnzeigen(verwaltung.getFragen(), verwaltung.getRichtigeAntworten(), verwaltung.getBildfragen(), verwaltung.getRichtigeBildfragenAntworten(), this);
+                quiz.setFragen(verwaltung.getFragen(), verwaltung.getRichtigeAntworten(), verwaltung.getBildfragen(), verwaltung.getRichtigeBildfragenAntworten());
             }
         } else if (ac.startsWith("Bildfrage löschen:")) {
             String nummerText = ac.substring(19);
             int nummer = Integer.parseInt(nummerText);
             int auswahl = JOptionPane.showConfirmDialog(view, "Bildfrage wirklich löschen?", "Bildfrage löschen", JOptionPane.YES_NO_OPTION);
             if (auswahl == JOptionPane.YES_OPTION) {
+                verwaltung.bildfrageloeschen(nummer);
                 verwaltung.datenSpeichern();
                 verwaltung.datenLaden();
-                view.verwaltungAnzeigen(verwaltung.getFragen(), verwaltung.getRichtigeAntworten(), verwaltung.getBildfragen(), verwaltung.getRichtigeBildfragen(), this);
-                quiz.setFragen(verwaltung.getFragen(), verwaltung.getRichtigeAntworten(), verwaltung.getBildfragen(), verwaltung.getRichtigeBildfragen());
+                view.verwaltungAnzeigen(verwaltung.getFragen(), verwaltung.getRichtigeAntworten(), verwaltung.getBildfragen(), verwaltung.getRichtigeBildfragenAntworten(), this);
+                quiz.setFragen(verwaltung.getFragen(), verwaltung.getRichtigeAntworten(), verwaltung.getBildfragen(), verwaltung.getRichtigeBildfragenAntworten());
             }
         }
     }

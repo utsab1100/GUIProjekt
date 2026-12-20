@@ -1,6 +1,7 @@
 package GUIProjekt.Model;
 import java.io.*;
 import java.util.Scanner;
+import java.nio.charset.StandardCharsets;
 
 public class Verwaltung {
     private Frage[] fragen;
@@ -134,41 +135,37 @@ public class Verwaltung {
         }
         this.bildfragen = neueBildFragen;
     }
-    public void datenLaden(){
-        try{
-            Scanner scanner = new Scanner(new File("daten.txt"));
+
+    public void datenLaden() {
+        try (BufferedReader in = new BufferedReader(new FileReader("daten.txt", StandardCharsets.UTF_8))) {
             this.fragen = new Frage[0];
             this.bildfragen = new Frage[0];
             boolean textFragen = false;
             boolean bildFragen = false;
-            while(scanner.hasNextLine()){
-                String zeile = scanner.nextLine();
-                if(zeile.equals("[TEXTFRAGEN]")){
+            String zeile;
+            while ((zeile = in.readLine()) != null) {
+                if (zeile.equals("[TEXTFRAGEN]")) {
                     textFragen = true;
                     bildFragen = false;
-                } else if(zeile.equals("[BILDFRAGEN]")){
+                } else if (zeile.equals("[BILDFRAGEN]")) {
                     textFragen = false;
                     bildFragen = true;
-                } else if((textFragen||bildFragen) && zeile.startsWith("FRAGE: ")){
+                } else if ((textFragen || bildFragen) && zeile.startsWith("FRAGE: ")) {
                     String frage = zeile.substring(7);
-                    if(scanner.hasNextLine()) {
-                        String antwortZeile = scanner.nextLine();
-                        if (antwortZeile.startsWith("ANTWORT: ")) {
-                            String antwort = antwortZeile.substring(9);
-                            if(textFragen) {
-                                System.out.println("Textfrage geladen: " + frage);
-                                this.frageHinzufuegen(frage, antwort);
-                            } else if (bildFragen) {
-                                String bildPfad = null;
-                                System.out.println("Bildfrage geladen: " + frage);
-                                if(scanner.hasNextLine()){
-                                    String bildZeile = scanner.nextLine();
-                                    if(bildZeile.startsWith("BILD: ")){
-                                        bildPfad = bildZeile.substring(6);
-                                    }
-                                }
-                                this.bildfragenHinzufuegen(frage, antwort, bildPfad);
+                    String antwortZeile = in.readLine();
+                    if (antwortZeile != null && antwortZeile.startsWith("ANTWORT: ")) {
+                        String antwort = antwortZeile.substring(9);
+                        if (textFragen) {
+                            System.out.println("Textfrage geladen: " + frage);
+                            this.frageHinzufuegen(frage, antwort);
+                        } else if (bildFragen) {
+                            String bildPfad = null;
+                            String bildZeile = in.readLine();
+                            if (bildZeile != null && bildZeile.startsWith("BILD: ")) {
+                                bildPfad = bildZeile.substring(6);
                             }
+                            System.out.println("Bildfrage geladen: " + frage);
+                            this.bildfragenHinzufuegen(frage, antwort, bildPfad);
                         }
                     }
                 }
@@ -176,8 +173,7 @@ public class Verwaltung {
             System.out.println("Geladene Textfragen: " + this.fragen.length);
             System.out.println("Geladene Bildfragen: " + this.bildfragen.length);
             System.out.println("Daten wurden geladen!");
-            scanner.close();
-        } catch(IOException e){
+        } catch (IOException e) {
             System.out.println("Fehler beim Laden: " + e.getMessage());
         }
         if (fragen.length > 0) {
